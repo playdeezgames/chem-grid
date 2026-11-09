@@ -28,6 +28,8 @@ Atoms go on an 8x8 board, and every bond has to meet a bond (or an empty square)
 
 **Online scores** are kept with LootLocker. All that is sent is your endless score, the name you type (or a random one), and an anonymous id made in your browser.
 
+**Feedback:** press F, or use the Send feedback link under the game, to send a Bug, an Idea or anything else. Reports go to TheGrumpyGameDev through LootLocker.
+
 **Made with:** Odin, compiled to WebAssembly, drawing to a plain 2D canvas. The pixel art and sound effects were made with the Anvil of SPLORR!!, TheGrumpyGameDev's own asset tools. The text is DINOBYTE by mby (CC BY 4.0). The code, art and sounds were made with Claude (generative AI) working alongside TheGrumpyGameDev.
 
 ## Notes (not for the page)
@@ -37,4 +39,5 @@ Atoms go on an 8x8 board, and every bond has to meet a bond (or an empty square)
 - The cover is `assets/cover.png` (630 by 500, `tools/make_cover.py`); screenshots are in `assets/screenshots/` (1200 by 900, taken from the real build, in page order).
 - Keep the DINOBYTE credit on the page. If the edit screen has a generative-AI disclosure field, fill it in to match.
 - Saves use the localStorage key `chem-grid-save`.
-- Online scores: do not paste the LootLocker lines until the board is live (the key is in `web/index.html` and `https://html-classic.itch.zone` is on the CORS Allowlist).
+- Online scores: the board is live (November 6, 2026) and `https://html-classic.itch.zone` is on the CORS Allowlist, so the online scores and feedback lines can go on the page from the November 10, 2026 ship. After the push, open the embed and check TOP SCORES loads and the feedback form lists Bug, Idea, Other (without sending).
+- November 10, 2026 devlog draft: `devlog/20261110/devlog.md`.
