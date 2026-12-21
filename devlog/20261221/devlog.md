@@ -20,6 +20,4 @@ Every one of the six has been checked by a solver that finds a way to win, so no
 
 The atoms, the rules, Endless and its online top scores, and the first twenty levels. Your saved bests carry over.
 
-Play the latest version on GitHub Pages: https://playdeezgames.github.io/chem-grid/
-
 *This post was drafted by an AI agent (Claude Code).*
