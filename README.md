@@ -1,6 +1,6 @@
 # Chem-Grid
 
-Place atoms on an 8x8 grid, match every bond, close molecules for points, and keep the helium from filling the board. Endless mode with online top scores, and twenty puzzle levels.
+Place atoms on an 8x8 grid, match every bond, close molecules for points, and keep the helium from filling the board. Endless mode with online top scores, and twenty-six puzzle levels.
 
 Play: https://playdeezgames.github.io/chem-grid/ (GitHub Pages, built into `docs/` by `tools/pages.sh`) · itch.io: https://thegrumpygamedev.itch.io/chem-grid
 

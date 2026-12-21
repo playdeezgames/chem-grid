@@ -148,6 +148,43 @@ LEVELS := [?]Level {
 		bag = "CCCCHHHHHHHH",
 		goals = {molecules = #partial [Molecule_Id]int{.C4H8 = 1}, use_whole_bag = true},
 	},
+	// -- harder: small trays, queues that dictate the order, helium in the way --
+	{
+		name = "Hydroxylamine",
+		source = .Bag, view = .Queue, size = 3,
+		bag = "NHOHH",
+		goals = {molecules = #partial [Molecule_Id]int{.NH2OH = 1}, use_whole_bag = true},
+	},
+	{
+		name = "Propane",
+		source = .Bag, view = .Tray, size = 4,
+		bag = "CCCHHHHHHHH",
+		goals = {molecules = #partial [Molecule_Id]int{.C3H8 = 1}, use_whole_bag = true},
+	},
+	{
+		name = "Two Methanes",
+		source = .Bag, view = .Tray, size = 3,
+		bag = "CHHHHCHHHH",
+		goals = {molecules = #partial [Molecule_Id]int{.CH4 = 2}, use_whole_bag = true, max_leftover = 0},
+	},
+	{
+		name = "Peroxide Pair",
+		source = .Bag, view = .Queue, size = 4,
+		bag = "HOOHHOOH",
+		goals = {molecules = #partial [Molecule_Id]int{.H2O2 = 2}, use_whole_bag = true},
+	},
+	{
+		name = "Helium Gauntlet",
+		source = .Bag, view = .Queue, size = 3,
+		bag = "EHOHEHNHHE",
+		goals = {molecules = #partial [Molecule_Id]int{.H2O = 1, .NH3 = 1}, use_whole_bag = true, max_leftover = 3},
+	},
+	{
+		name = "Kitchen Sink",
+		source = .Bag, view = .Tray, size = 6,
+		bag = "CCOHHHHHHHOHHNHH",
+		goals = {molecules = #partial [Molecule_Id]int{.C2H5OH = 1, .H2O = 1, .NH3 = 1}, use_whole_bag = true},
+	},
 }
 
 kind_from_char :: proc(c: u8) -> (Kind, bool) {

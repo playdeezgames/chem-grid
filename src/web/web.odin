@@ -286,10 +286,10 @@ press_key :: proc(i: int) {
 	}
 }
 
-LEVEL_ROWS :: 10 // levels per column on the select screen
+LEVEL_ROWS :: 13 // levels per column on the select screen
 
 level_button :: proc(i: int) -> Rect {
-	return {f32(12 + (i / LEVEL_ROWS) * 196), f32(44 + (i % LEVEL_ROWS) * 22), 184, 20}
+	return {f32(12 + (i / LEVEL_ROWS) * 196), f32(38 + (i % LEVEL_ROWS) * 17), 184, 15}
 }
 
 slot_rect :: proc(i: int) -> Rect {
@@ -784,10 +784,10 @@ draw_select :: proc() {
 	for l, i in game.LEVELS {
 		r := level_button(i)
 		draw_button(r, "")
-		draw_text(r.x + 6, r.y + 6, fmt.tprintf("%d %s", i + 1, l.name), INK, 1)
+		draw_text(r.x + 6, r.y + 4, fmt.tprintf("%d %s", i + 1, l.name), INK, 1)
 		if save.cleared[i] {
 			best := fmt.tprintf("%d", save.best[i])
-			draw_text(r.x + r.w - 6 - text_w(best, 1), r.y + 6, best, GOOD, 1)
+			draw_text(r.x + r.w - 6 - text_w(best, 1), r.y + 4, best, GOOD, 1)
 		}
 	}
 	draw_button(back_button, "BACK (ESC)")

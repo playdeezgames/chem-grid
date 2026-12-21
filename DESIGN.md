@@ -71,12 +71,12 @@ Light background confirmed (the "dark lab" pick was a mistake). Note: black C ag
 
 ## Levels (October 25, 2026)
 
-- **About 20 levels, all unlocked from the start**, with a best score per level saved in the browser. Endless mode is separate.
+- **26 levels (20 at first), all unlocked from the start**, with a best score per level saved in the browser. Endless mode is separate.
 - **Each level declares its own supply mode** (random queue with preview length N, tray of N, or fixed bag) plus its atoms, so all three modes appear.
 - **Objectives, combinable per level:** reach a score; make N of a named molecule; use up the whole bag without game over; finish with at most N leftover atoms on the board. Win when all of a level's objectives are met; game over ends the attempt.
 - **Level data is an Odin table in the pure rules package** (not JSON), so native tests can validate every level, and a solver test (as in Roomba Rights) can prove each fixed-bag level is winnable.
 
-## The 20 levels (draft, October 25, 2026)
+## The 26 levels (20 drafted October 25, 2026; 21 to 26 added December 21, 2026)
 
 Source of truth is the `LEVELS` table in `src/game/levels.odin`; every fixed-bag level is proved winnable by the solver test. Bags list the atoms in arrival order (H, O bent, I straight O, N, C, E helium). "Queue n" shows n atoms but only the front can be placed; "Tray n" lets you pick.
 
@@ -102,6 +102,12 @@ Source of truth is the `LEVELS` table in `src/game/levels.odin`; every fixed-bag
 | 18 | Ethanol | CCOHHHHHH, tray 6 | one C2H5OH, use the bag | three-atom skeleton |
 | 19 | Same Atoms, Ether | CICHHHHHH, tray 6 | one CH3OCH3, use the bag | isomers: the same atoms as ethanol with the oxygen in the middle, and it must be straight (a bent oxygen would force two hydrogens onto one cell) |
 | 20 | The Ring | CCCCHHHHHHHH, tray 6 | one C4H8, use the bag | a ring on a 2x2 square |
+| 21 | Hydroxylamine | NHOHH, queue 3 | one NH2OH, use the bag | N and O in one skeleton, in the queue's order |
+| 22 | Propane | CCCHHHHHHHH, tray 4 | one C3H8, use the bag | a three-carbon chain with a small tray |
+| 23 | Two Methanes | CHHHHCHHHH, tray 3 | two CH4, use the bag, nothing left | two molecules with three choices |
+| 24 | Peroxide Pair | HOOHHOOH, queue 4 | two H2O2, use the bag | two chains in a dictated order |
+| 25 | Helium Gauntlet | EHOHEHNHHE, queue 3 | one H2O and one NH3, use the bag, at most 3 left | helium in the way of two molecules |
+| 26 | Kitchen Sink | CCOHHHHHHHOHHNHH, tray 6 | one C2H5OH, one H2O and one NH3, use the bag | everything at once on one board |
 
 Found while building these: a bent oxygen between two carbons cannot work (the carbons end up diagonal and one cell would need a hydrogen with two bonds), so the ether level uses a straight oxygen.
 
