@@ -119,7 +119,7 @@ def pack(grid):
     return out
 
 def main(dst):
-    w = json.load(open("/home/yermom/anvil-worlds/nice-apocalypse.json"))  # template for the schema
+    w = json.load(open("/home/yermom/git/tggd-20seconds/assets/art/world.json"))  # template for the schema (an Anvil world export)
     w["tile_width"] = w["tile_height"] = T
     w["palette"] = [{"r": int(c[1:3], 16), "g": int(c[3:5], 16), "b": int(c[5:7], 16)} for c in PAL]
     w["tags"] = ["solid"]
